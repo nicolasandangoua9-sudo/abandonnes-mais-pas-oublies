@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas du système solaire – Archives NASA</title>
+<link rel="stylesheet" href="css/atlas.css">
+</head>
+<body>
+<div id="mapbox" aria-label="Carte interactive du système solaire"></div>
+
+<aside class="sidebar" aria-label="Navigation principale">
+  <div class="nasa-logo" title="Archives spatiales">NASA</div>
+  <a class="side-btn accueil-lien" href="index.html" title="Accueil : Abandonnés mais pas oubliés" aria-label="Accueil">⌂</a>
+  <button class="side-btn active" data-tool="map" title="Système solaire" aria-label="Système solaire">🪐</button>
+  <button class="side-btn" data-tool="archive" title="Archives et chronologie" aria-label="Archives et chronologie">◷</button>
+  <button class="side-btn" data-tool="voyager" title="Voyager" aria-label="Voyager">📡</button>
+  <button class="side-tog" id="jb-toggle" title="Journal de bord : les missions Apollo" aria-label="Ouvrir ou fermer le journal de bord" aria-expanded="false">📖</button>
+  <a class="side-btn" href="archiviste.html" title="Dossiers détaillés des missions" aria-label="Dossiers détaillés">🗂</a>
+  <button class="side-btn side-bottom" data-tool="settings" title="Options" aria-label="Options">⚙</button>
+</aside>
+
+<aside class="archive-panel" id="archive-panel">
+  <div class="archive-head">
+    <div><span class="eyebrow">NASA · CENTRE DE CONTRÔLE</span><h1>Archives &amp; Chronologie</h1></div>
+    <button id="archive-close" class="close-btn" aria-label="Fermer le panneau">×</button>
+  </div>
+  <div id="journal-contenu"></div>
+</aside>
+
+
+<header class="titre">
+  <h1>Atlas du système solaire</h1>
+  <p>Clique sur une planète pour zoomer. Les astres entourés d'un cercle qui pulse cachent des engins laissés par la NASA : zoome sur la Lune ou sur Mars, puis clique sur un point pour voir sa position et son histoire. Les deux Voyager sont cliquables directement.</p>
+</header>
+
+<div class="profil-jeu" aria-label="Profil de l'explorateur">
+  <div class="grade"><b id="grade-nom">Cadet spatial</b><small>de la NASA</small></div>
+  <div class="medal-nasa" aria-hidden="true">NASA</div>
+  <div class="xp-bloc"><span class="xp" id="xp-texte">0 xp / Niveau 1</span><i class="xp-barre"><span id="xp-remplissage"></span></i></div>
+</div>
+<div class="actions"><button data-page="quiz">Défis</button></div>
+<div class="trophees" id="trophees" aria-label="Trophées"></div>
+
+<section class="journal ferme" id="journal-bord" aria-label="Journal de bord"></section>
+
+<div class="top-status"><span class="status-dot"></span><div><b>ATLAS DU SYSTÈME SOLAIRE</b><small>Centre d'exploration · Archives des missions</small></div></div>
+<div class="astro">
+  <button class="astro-perso" id="astro-perso" aria-label="Astronaute qui dit Mbolo" title="Mbolo !">
+    <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+      <!-- sac à dos -->
+      <rect x="26" y="64" width="68" height="50" rx="12" fill="#b9c5dc"/>
+      <!-- jambes et bottes -->
+      <rect x="42" y="108" width="15" height="28" rx="7" fill="#f4f7fc" stroke="#c5cfe3" stroke-width="1.5"/>
+      <rect x="63" y="108" width="15" height="28" rx="7" fill="#f4f7fc" stroke="#c5cfe3" stroke-width="1.5"/>
+      <ellipse cx="49" cy="139" rx="11" ry="6" fill="#33426b"/>
+      <ellipse cx="71" cy="139" rx="11" ry="6" fill="#33426b"/>
+      <!-- bras gauche (le long du corps) -->
+      <rect x="22" y="70" width="14" height="36" rx="7" fill="#f4f7fc" stroke="#c5cfe3" stroke-width="1.5"/>
+      <circle cx="29" cy="109" r="7" fill="#e3e9f5" stroke="#b6c2da" stroke-width="1.5"/>
+      <!-- torse -->
+      <rect x="33" y="64" width="54" height="52" rx="17" fill="#f7f9fd" stroke="#c5cfe3" stroke-width="1.5"/>
+      <rect x="47" y="80" width="26" height="15" rx="3.5" fill="#26335c"/>
+      <circle cx="53" cy="87" r="2.2" fill="#ff5a5f"/><circle cx="60" cy="87" r="2.2" fill="#5ee4c0"/><circle cx="67" cy="87" r="2.2" fill="#63a8ff"/>
+      <circle cx="41" cy="78" r="5" fill="#1c6fc4" stroke="#fff" stroke-width="1"/>
+      <rect x="40" y="100" width="40" height="5" rx="2.5" fill="#ff8a3d"/>
+      <!-- bras droit qui salue -->
+      <g transform="rotate(38 91 76)">
+        <rect x="84" y="36" width="14" height="40" rx="7" fill="#f4f7fc" stroke="#c5cfe3" stroke-width="1.5"/>
+        <circle cx="91" cy="33" r="7.5" fill="#e3e9f5" stroke="#b6c2da" stroke-width="1.5"/>
+      </g>
+      <!-- casque -->
+      <rect x="44" y="66" width="32" height="9" rx="4.5" fill="#d9e1f1"/>
+      <circle cx="60" cy="40" r="35" fill="#f7f9fd" stroke="#c5cfe3" stroke-width="2"/>
+      <circle cx="60" cy="41" r="28" fill="#1f2c55"/>
+      <!-- visage -->
+      <ellipse cx="60" cy="44" rx="19" ry="21" fill="#4b2e1f"/>
+      <ellipse cx="42" cy="45" rx="3" ry="4.5" fill="#432818"/><ellipse cx="78" cy="45" rx="3" ry="4.5" fill="#432818"/>
+      <!-- cheveux crépus -->
+      <path d="M41 36 C39 22 50 17 60 17 C70 17 81 22 79 36 C75 30 70 28 60 28 C50 28 45 30 41 36 Z" fill="#150b07"/>
+      <circle cx="45" cy="26" r="5" fill="#150b07"/><circle cx="53" cy="21" r="5.5" fill="#150b07"/><circle cx="62" cy="20" r="5.5" fill="#150b07"/><circle cx="71" cy="23" r="5" fill="#150b07"/><circle cx="76" cy="30" r="4" fill="#150b07"/>
+      <!-- yeux et sourcils -->
+      <ellipse cx="52" cy="40" rx="3.6" ry="4" fill="#fff"/><ellipse cx="68" cy="40" rx="3.6" ry="4" fill="#fff"/>
+      <circle cx="52.6" cy="40.6" r="2.1" fill="#140a05"/><circle cx="68.6" cy="40.6" r="2.1" fill="#140a05"/>
+      <circle cx="53.3" cy="39.8" r=".8" fill="#fff"/><circle cx="69.3" cy="39.8" r=".8" fill="#fff"/>
+      <path d="M47 34 Q52 31.5 57 34" stroke="#150b07" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M63 34 Q68 31.5 73 34" stroke="#150b07" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <!-- nez, sourire -->
+      <path d="M58 45 Q60 49 62 45" stroke="#2f1a0f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M50 52 Q60 63 70 52 Q60 55 50 52 Z" fill="#fff" stroke="#2a1209" stroke-width="1.4" stroke-linejoin="round"/>
+      <ellipse cx="46" cy="50" rx="3.5" ry="2" fill="#7a4a33" opacity=".55"/><ellipse cx="74" cy="50" rx="3.5" ry="2" fill="#7a4a33" opacity=".55"/>
+      <!-- reflet de la visière -->
+      <path d="M38 28 Q42 19 54 16" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/>
+    </svg>
+  </button>
+  <div class="astro-bulle" role="status"><strong>MBOLO !</strong><span class="astro-nom">Je suis l'astronaute <b>ANDA</b>.</span><b class="astro-titre">Conseils des astronautes :</b> <span id="ti">comment trouves-tu nos objets ?</span></div>
+</div>
+
+<div class="bar">
+  <button id="bk" hidden>← Système solaire</button>
+  <span id="zc" hidden><button id="zm" aria-label="Zoom arrière">−</button><button id="zp" aria-label="Zoom avant">+</button></span>
+</div>
+
+
+<div class="raccourcis-bas" aria-label="Accès rapides">
+  <button data-page="chronologie">Mission</button>
+  <button data-page="quiz">Défis</button>
+  <button data-page="inventaire">Inventaire</button>
+</div>
+
+<aside class="panneau" id="panneau" hidden>
+  <button class="fermer" id="fermer-fiche" aria-label="Fermer la fiche">×</button>
+  <article id="fiche" aria-live="polite"></article>
+</aside>
+
+<div class="fenetre" id="fenetre" hidden>
+ <div class="fenetre-carte" role="dialog" aria-modal="true" aria-labelledby="fenetre-titre">
+  <div class="fenetre-entete"><h2 id="fenetre-titre"></h2><button id="fenetre-fermer" aria-label="Fermer">×</button></div>
+  <div class="fenetre-corps">
+   <div data-page="legende" hidden>
+    <ul class="lg">
+     <li><span class="symbol-halo"></span><span>Un astre entouré d'un halo cache des engins historiques à découvrir.</span></li>
+     <li><span class="symbol-point"></span><span>Un point lumineux représente un engin. Clique dessus pour ouvrir son dossier.</span></li>
+     <li><span class="symbol-orbit"></span><span>Les courbes représentent les orbites des planètes.</span></li>
+    </ul>
+    <p class="credit">Les données détaillées des missions sont regroupées dans data.js.</p>
+   </div>
+   <div data-page="chronologie" hidden><div id="f" role="group" aria-label="Filtrer par astre"></div><ol id="tl"></ol></div>
+   <div data-page="quiz" hidden><div id="qz" aria-live="polite"></div></div>
+   <div data-page="inventaire" hidden><div id="inv"></div></div>
+  </div>
+ </div>
+</div>
+
+<script src="js/atlas-data.js"></script>
+<script src="js/atlas-script.js"></script>
+</body>
+</html>

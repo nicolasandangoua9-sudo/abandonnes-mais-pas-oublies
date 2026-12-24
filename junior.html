@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explorateurs Juniors</title><link rel="stylesheet" href="css/style.css"></head>
+<body><canvas id="cosmos" aria-hidden="true"></canvas>
+<main class="junior">
+ <aside class="journal" aria-live="polite"><h2 data-i18n="journal">Journal de bord</h2>
+  <div id="fil"></div>
+  <div class="guide"><span class="astro" data-art="astro"></span><div class="bulle" data-i18n="salut"></div></div></aside>
+ <section class="scene" id="scene" aria-label="Système solaire">
+ <div class="systeme">
+  <div class="orbite" style="width:24%;aspect-ratio:1"></div>
+  <div class="orbite" style="width:33%;aspect-ratio:1"></div>
+  <div class="orbite" style="width:42%;aspect-ratio:1"></div>
+  <div class="orbite" style="width:51%;aspect-ratio:1"></div>
+  <div class="orbite" style="width:63%;aspect-ratio:1"></div>
+  <div class="orbite" style="width:75%;aspect-ratio:1"></div>
+  <div class="orbite" style="width:86%;aspect-ratio:1"></div>
+  <div class="orbite" style="width:97%;aspect-ratio:1"></div>
+  <div class="orbite belt" style="width:57%;aspect-ratio:1"></div>
+  <div class="astre soleil" style="left:50%;top:50%;width:16%"><span data-art="sun"></span><em class="nom" data-i18n="p_sun"></em></div>
+  <div class="astre" style="left:44.0%;top:39.6%;width:6.05%;animation-delay:-0.5s"><span data-art="mercury"></span><em class="nom ht" data-i18n="p_mercury"></em></div>
+  <div class="astre" style="left:58.2%;top:64.3%;width:7.7%;animation-delay:-0.5s"><span data-art="venus"></span><em class="nom" data-i18n="p_venus"></em></div>
+  <div class="astre" id="terre" style="left:31.8%;top:60.5%;width:8.25%;animation-delay:-0.5s"><span data-art="earth"></span><em class="nom" data-i18n="p_earth"></em></div>
+  <div class="astre" id="mars" style="left:69.5%;top:33.6%;width:7.15%;animation-delay:-0.5s"><span data-art="mars"></span><em class="nom dr" style="margin-left:1.6rem" data-i18n="p_mars"></em></div>
+  <div class="astre" style="left:20.4%;top:39.2%;width:13.75%;animation-delay:-0.5s"><span data-art="jupiter"></span><em class="nom" data-i18n="p_jupiter"></em></div>
+  <div class="astre" style="left:68.8%;top:17.5%;width:14.85%;animation-delay:-0.5s"><span data-art="saturn"></span><em class="nom" data-i18n="p_saturn"></em></div>
+  <div class="astre" style="left:25.3%;top:85.2%;width:9.35%;animation-delay:-0.5s"><span data-art="uranus"></span><em class="nom" data-i18n="p_uranus"></em></div>
+  <div class="astre" style="left:94.0%;top:70.5%;width:9.35%;animation-delay:-0.5s"><span data-art="neptune"></span><em class="nom" data-i18n="p_neptune"></em></div>
+  <div class="orbite" style="left:31.8%;top:60.5%;width:13.4%;aspect-ratio:1"></div>
+  <div class="astre" id="lune" style="left:37.6%;top:57.1%;width:4.18%"><span data-art="moon"></span><em class="nom ht" data-i18n="p_moon"></em></div>
+  <button class="balise cible" data-corps="lune" style="left:37.6%;top:57.1%;width:30px;height:30px" aria-label="Lune"></button>
+  <button class="balise cible" data-corps="mars" style="left:69.5%;top:33.6%;width:48px;height:48px" aria-label="Mars"></button>
+ </div>
+ <button class="balise" data-corps="lointain" style="left:90%;top:12%" aria-label="Voyager 1 et 2"></button>
+ <em class="nom lieu" style="left:90%;top:19%" data-i18n="lointain"></em>
+ <small class="echelle" data-i18n="echelle"></small>
+ <span class="fusee" id="fusee" data-art="rocket" hidden></span>
+  <div class="actions"><button class="btn-rose" id="bQuiz" data-i18n="quiz">Quiz</button><button class="btn-vert" id="bCartes" data-i18n="cartes">Cartes</button></div>
+ </section>
+</main>
+<div class="modal" id="mCarte" role="dialog" aria-modal="true"><div class="boite carte" id="carteBoite"></div></div>
+<div class="modal leger" id="mHisto" role="dialog" aria-modal="true"><div class="boite large" id="histoBoite"></div></div>
+<div class="modal" id="mFin" role="dialog" aria-modal="true"><div class="boite" id="finBoite"></div></div>
+<div class="modal" id="mQuiz" role="dialog" aria-modal="true"><div class="boite" id="quizBoite"></div></div>
+<div class="modal" id="mCartes" role="dialog" aria-modal="true"><div class="boite" id="cartesBoite"></div></div>
+<nav class="barre" aria-label="Options"><a class="home" href="index.html" data-i18n="accueil">Accueil</a><button class="son" aria-label="Son">🔊</button><span><button class="lang" data-l="fr">FR</button>|<button class="lang" data-l="en">EN</button>|<button class="lang" data-l="fang">Fang</button></span></nav>
+<script src="js/stars.js"></script><script src="js/art.js"></script><script src="js/i18n.js"></script><script src="js/data.js"></script><script src="js/junior.js"></script>
+</body></html>

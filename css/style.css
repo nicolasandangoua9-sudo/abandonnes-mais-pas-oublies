@@ -1,0 +1,222 @@
+:root{--nuit:#070b24;--violet:#7b3fe4;--soleil:#ffd21f;--corail:#ff5c8a;--menthe:#9be564;--verre:rgba(20,28,70,.62);--bord:rgba(160,190,255,.35);--texte:#f3f6ff}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:transparent;color:var(--texte);font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;line-height:1.5}
+html{background:#0d2f78 radial-gradient(ellipse at 50% 25%,#2a68c8 0%,#1a4aa0 38%,#0e2d76 75%,#0a2260 100%) fixed}
+#cosmos{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;background:transparent}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}
+button,a.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:.6em 1.4em;cursor:pointer;text-decoration:none;display:inline-block;color:#1b1030}
+:focus-visible{outline:3px solid var(--soleil);outline-offset:3px}
+.btn-jaune{background:var(--soleil)}.btn-violet{background:var(--violet);color:#fff}.btn-rose{background:var(--corail);color:#fff}.btn-vert{background:var(--menthe)}
+/* accueil */
+.accueil{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem 5rem;text-align:center}
+.accueil h1{font-size:clamp(2.2rem,6vw,4.2rem);letter-spacing:-.02em;text-shadow:0 0 30px rgba(123,63,228,.8);animation:apparition 1.2s ease-out both}
+.accueil p.sous{font-size:1.3rem;margin:0 0 2rem;opacity:.9}
+.choix{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center}
+.carte-choix{width:min(340px,92vw);background:var(--verre);border:1px solid var(--bord);border-radius:18px;padding:1rem 1rem 1.4rem;backdrop-filter:blur(8px);transition:transform .25s,box-shadow .25s}
+.carte-choix:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(123,63,228,.5)}
+.vignette{height:170px;border-radius:10px;margin-bottom:1rem;display:grid;place-items:center;font-size:5rem;overflow:hidden}
+.v-junior{background:linear-gradient(135deg,#2a2a7a,#4b2d8f 60%,#c04a8a);}
+.v-archive{background:linear-gradient(160deg,#050c22,#0f2a5a);border:1px solid #2a63c9;font-size:3.2rem;letter-spacing:.2em}
+.carte-choix h2{font-size:1.4rem;margin-bottom:.1em}.carte-choix .age{opacity:.8;margin:0 0 1rem}
+.barre{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:flex-end;align-items:center;gap:1rem;padding:.7rem 1.4rem;background:rgba(8,14,40,.85);border-top:1px solid var(--bord);z-index:5}
+.barre button{background:none;color:var(--texte);padding:.2em .5em;border-radius:6px}
+.barre .lang[aria-pressed=true]{color:var(--soleil);text-decoration:underline}
+.barre .home{margin-right:auto;color:var(--texte);text-decoration:none}
+/* junior */
+.junior{display:grid;grid-template-columns:300px 1fr;gap:1rem;padding:1rem 1rem 4.5rem;min-height:100vh}
+.journal{background:var(--verre);border:1px solid var(--bord);border-radius:16px;padding:1rem;display:flex;flex-direction:column;gap:.7rem;max-height:calc(100vh - 5.5rem);overflow:auto}
+.journal h2{text-align:center;font-size:1.15rem;border-bottom:1px solid var(--bord);padding-bottom:.5rem}
+.bulle{background:#fff;color:#14204a;border-radius:14px;padding:.6rem .9rem;font-size:.95rem;animation:apparition .5s both}
+.bulle b{display:block;margin-bottom:.15rem}
+.guide{margin-top:auto;display:flex;align-items:flex-end;gap:.5rem}.guide .astro{font-size:3.4rem}
+.scene{position:relative;min-height:70vh;border-radius:16px}
+.orbite{position:absolute;left:50%;top:50%;border:1.5px dashed rgba(160,190,255,.3);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.astre{position:absolute;transform:translate(-50%,-50%);font-size:2.2rem;animation:flotte 5s ease-in-out infinite;user-select:none}
+.astre.soleil{font-size:5.5rem;filter:drop-shadow(0 0 25px #ffb800)}
+.astre.gros{font-size:3.6rem}
+.balise{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:0;background:var(--soleil);box-shadow:0 0 0 0 rgba(255,210,31,.8);animation:pulse 1.6s infinite;padding:0;font-size:1rem}
+.balise.ok{background:var(--menthe);animation:none}
+.fusee{position:absolute;font-size:1.8rem;transform:translate(-50%,-50%);transition:left .9s ease-in-out,top .9s ease-in-out;z-index:3;pointer-events:none}
+.actions{position:absolute;right:.5rem;bottom:.5rem;display:flex;gap:.6rem}
+.modal{position:fixed;inset:0;background:rgba(3,6,20,.75);display:none;place-items:center;z-index:20;padding:1rem}
+.modal.ouvert{display:grid}
+.boite{background:#101a4a;border:2px solid var(--bord);border-radius:20px;padding:1.5rem;width:min(520px,100%);text-align:center;max-height:90vh;overflow:auto}
+.boite .gros-emoji{font-size:4rem}
+.boite .rep{display:flex;flex-direction:column;gap:.7rem;margin:1rem 0}
+.boite .rep button{font-size:1.2rem;padding:.7em}
+.retour{margin:.6rem 0;font-weight:700}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin:1rem 0}
+.tresor{border:2px solid var(--bord);border-radius:14px;padding:.8rem;opacity:.45;position:relative}
+.tresor.ok{opacity:1;border-color:var(--menthe)}
+.tresor.ok::after{content:"✓";position:absolute;top:-8px;right:-8px;background:var(--menthe);color:#123;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.tresor .e{font-size:2.6rem;display:block}
+/* archiviste */
+.archive{max-width:1000px;margin:0 auto;padding:2rem 1rem 6rem}
+.archive h1{font-size:clamp(1.8rem,4vw,2.8rem)}
+.intro{background:var(--verre);border:1px solid var(--bord);border-radius:14px;padding:1.2rem;max-width:70ch;margin-bottom:1.5rem}
+.filtres{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.filtres button{background:rgba(20,40,130,.8);color:#fff;border:1px solid var(--bord);font-size:.9rem}
+.filtres button[aria-pressed=true]{background:var(--violet)}
+.dossier{background:var(--verre);border:1px solid var(--bord);border-radius:14px;padding:1.2rem;margin-bottom:1rem;display:grid;grid-template-columns:70px 1fr;gap:1rem}
+.dossier .e{font-size:3rem}.dossier h2{font-size:1.3rem;margin:0}
+.etiq{display:inline-block;font-size:.8rem;padding:.15em .7em;border-radius:4px;margin:.2rem .3rem .2rem 0;background:#14289c}
+.etiq.d{background:#a11}
+.dossier p{max-width:70ch;margin:.5rem 0}
+.statut{font-style:italic;opacity:.85}
+@keyframes apparition{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes flotte{50%{transform:translate(-50%,-56%)}}
+@keyframes pulse{70%{box-shadow:0 0 0 16px rgba(255,210,31,0)}100%{box-shadow:0 0 0 0 rgba(255,210,31,0)}}
+@media(max-width:800px){.junior{grid-template-columns:1fr}.journal{max-height:34vh;order:2}.scene{min-height:58vh}.dossier{grid-template-columns:1fr}.astre{font-size:1.7rem}.astre.soleil{font-size:4rem}.astre.gros{font-size:2.6rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* personnages dessinés */
+[data-art]{display:inline-block}
+svg{overflow:visible}
+[data-art] svg{display:block;width:100%;height:auto}
+.blink{transform-box:fill-box;transform-origin:center;animation:cligne 4.5s infinite}
+.tourne{transform-origin:50px 50px;animation:tourne 40s linear infinite}
+.salue{transform-origin:72px 76px;animation:salue 1.4s ease-in-out infinite alternate}
+.helice{transform-box:fill-box;transform-origin:center;animation:helice .12s linear infinite alternate}
+.flamme{transform-box:fill-box;transform-origin:top;animation:helice .15s linear infinite alternate}
+@keyframes cligne{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes salue{from{transform:rotate(0)}to{transform:rotate(-35deg)}}
+@keyframes helice{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
+.astre{width:52px;font-size:0}.astre.gros{width:84px}.astre.soleil{width:150px;font-size:0;filter:drop-shadow(0 0 25px #ffb800)}
+.fusee{width:34px;font-size:0}
+.guide .astro{width:70px;flex:none;font-size:0}
+.vignette{display:flex;align-items:flex-end;justify-content:center;gap:1rem;padding-bottom:.5rem}
+.bulle b svg,.ent svg{width:34px;display:inline-block;vertical-align:middle}
+.boite .gros-emoji{width:120px;margin:0 auto;font-size:0}.boite .gros-emoji svg{width:100%}
+.tresor .e{display:block;width:72px;margin:0 auto .3rem}
+.dossier .e{width:70px;font-size:0}
+@media(max-width:800px){.astre{width:38px}.astre.gros{width:56px}.astre.soleil{width:96px}}
+/* bulles de BD et badge */
+.bulle.bd{position:relative;border:2.5px solid #14204a;border-radius:18px 18px 18px 4px;box-shadow:3px 3px 0 rgba(20,32,74,.55);font-weight:600}
+.bulle.bd::after{content:"";position:absolute;left:14px;bottom:-14px;border:8px solid transparent;border-top:8px solid #14204a;border-left-color:#14204a}
+.medaille{margin:.6rem auto;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#ffe27a,#f2a900);border:5px solid #fff;display:grid;place-items:center;align-content:center;color:#5a3600;font-weight:700;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both;box-shadow:0 0 30px rgba(255,210,31,.8)}
+.medaille span{font-size:3rem;line-height:1}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+
+[hidden]{display:none!important}
+.bulle.bd{margin-bottom:14px}
+
+/* noms des planètes */
+.astre [data-art]{display:block;width:100%}
+.astre .nom{display:block;width:max-content;margin:2px auto 0;font-style:normal;font-weight:700;font-size:.8rem;line-height:1.2;color:#fff;background:rgba(8,22,70,.6);border:1px solid rgba(190,215,255,.45);padding:.1em .6em;border-radius:999px;text-shadow:0 1px 2px #000}
+.astre.soleil .nom{font-size:1rem}
+@media(max-width:800px){.astre .nom{font-size:.62rem;padding:.05em .4em}.astre.soleil .nom{font-size:.8rem}}
+
+/* astronautes 3D : perspective, rotation, ombre portée */
+[data-art^=astro]{transform:perspective(520px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;transform-style:preserve-3d}
+[data-art^=astro] svg{animation:balance 6s ease-in-out infinite;filter:drop-shadow(0 10px 8px rgba(0,0,10,.4))}
+@keyframes balance{0%,100%{transform:rotateY(-16deg) rotateX(3deg) translateY(0)}50%{transform:rotateY(16deg) rotateX(-3deg) translateY(-7px)}}
+/* missions : BD, inventaire holographique, finale */
+.modal.leger{background:rgba(3,6,20,.5)}
+.boite{position:relative}.boite.large{width:min(620px,100%)}
+.bd-case{position:relative;height:190px;border-radius:12px;border:3px solid #fff;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;gap:1rem;padding:.5rem;box-shadow:4px 4px 0 rgba(0,0,0,.45);margin-bottom:1rem}
+.bd-case.lune{background:radial-gradient(ellipse at 30% 115%,#9a9dab 0 38%,transparent 39%),radial-gradient(circle at 78% 88%,#6c6f7c 0 7%,transparent 8%),linear-gradient(#0a1030,#2b3050)}
+.bd-case.mars{background:linear-gradient(#e69060,#b04a2c 65%,#7a2e1a)}
+.bd-case.lointain{background:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 20%,#fff 0 1px,transparent 2px),linear-gradient(#02030c,#0c1240)}
+.bd-case>span{width:28%;flex:none;font-size:0}.bd-case .bd-obj{width:44%}
+.bd-texte{display:flex;flex-direction:column;gap:1rem;align-items:center}.bd-texte .bulle{text-align:left;font-size:1.05rem}
+.rep .btn-violet{color:#fff}
+.grille{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.holo{position:relative;border-radius:14px;padding:.8rem .4rem;border:2px solid transparent;background:linear-gradient(#101a4a,#101a4a) padding-box,linear-gradient(135deg,#7be,#c8f,#fd8,#7fd,#7be) border-box;background-size:auto,300% 300%;animation:holo 6s linear infinite}
+.holo .cv{position:relative;width:70px;margin:0 auto .3rem}.holo .e{display:block}
+.holo strong{display:block;font-size:.8rem;line-height:1.2}.holo small{opacity:.85}
+.holo.lock{opacity:.7;animation:none;background:#101a4a;border-color:#4a5690}
+.holo.lock .e{filter:brightness(0) opacity(.45)}
+.qm{position:absolute;inset:0;display:grid;place-items:center;font-size:2rem;color:#fff}
+.tampon{position:absolute;top:-8px;right:-6px;background:var(--menthe);color:#123;font-style:normal;font-size:.68rem;font-weight:700;padding:.15em .55em;border-radius:999px;transform:rotate(8deg)}
+.feux{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gros-astro{width:140px;margin:0 auto;font-size:0}
+@keyframes holo{to{background-position:0 0,300% 300%}}
+.nom.lieu{position:absolute;transform:translateX(-50%);width:max-content}
+.bd-case>span{width:21%}.bd-case .bd-obj{width:40%}
+.bulle.bd::after{border-left-color:transparent}
+.nom.lieu{font-style:normal;font-weight:700;font-size:.8rem;color:#fff;background:rgba(8,22,70,.6);border:1px solid rgba(190,215,255,.45);padding:.1em .6em;border-radius:999px;text-shadow:0 1px 2px #000}
+/* système solaire scientifique et cartes */
+.scene{display:grid;place-items:center}
+.systeme{position:relative;width:min(100%,86vh);aspect-ratio:1}
+.orbite.belt{border:6px dotted rgba(210,215,235,.32)}
+.balise.cible{background:transparent;border:3px solid var(--soleil);z-index:2}
+.balise.cible.ok,.balise.mini.ok{border-color:var(--menthe)}
+.balise.mini{width:24px;height:24px;border:2px solid #fff;z-index:2}.balise.mini.ok{background:var(--menthe)}
+.nom.dr{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin:0 0 0 .9rem}
+.echelle{position:absolute;left:.6rem;bottom:.4rem;opacity:.7;font-size:.75rem}
+.boite.carte{width:min(760px,100%)}
+.plan{position:relative;width:100%;border-radius:12px;border:2px solid rgba(255,255,255,.6);margin:.8rem 0;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:var(--gx) var(--gy)}
+.plan .trait{position:absolute;transform:translate(-50%,-50%);border-radius:50%;filter:blur(2px);pointer-events:none}
+.plan .balise{transform:translate(-50%,-50%)}
+.coord{position:absolute;transform:translate(-50%,16px);font-size:.66rem;font-style:normal;font-weight:700;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap;pointer-events:none}
+.astre .nom.ht{position:absolute;bottom:100%;left:50%;top:auto;transform:translateX(-50%);margin:0 0 4px}
+.plan{margin:.8rem auto}.traits{position:absolute;inset:0;overflow:hidden;border-radius:10px}
+
+/* missions dans le journal de bord */
+.mt{margin:.2rem 0 0;font-size:1.05rem}.mt2{margin:0 0 .4rem;opacity:.85;font-size:.9rem}
+.mission{display:flex;gap:.3rem;margin-bottom:.5rem}
+.mi{flex:1;display:flex;align-items:center;gap:.6rem;text-align:left;color:#fff;background:rgba(40,60,150,.55);border:2px solid var(--bord);border-radius:14px;padding:.4rem .5rem;font-weight:400;transition:transform .15s,background .15s}
+.mi:hover{transform:translateX(3px);background:rgba(70,100,210,.7)}
+.mi strong{display:block;font-size:.92rem;line-height:1.2}.mi small{opacity:.85;font-size:.72rem;display:block}
+.mimg{width:56px;flex:none;font-size:0}.mission.ok .mi{border-color:var(--menthe)}.mi .v{color:var(--menthe);font-size:1.2rem;margin-left:auto}
+.pin{background:rgba(40,60,150,.55);border:2px solid var(--bord);border-radius:14px;padding:0 .5rem;color:#fff}
+/* ===== diapositives de mission, cartes dorées ===== */
+.astre,.balise{transition:width .35s ease,height .35s ease}
+.modal.leger.lune{background:linear-gradient(rgba(3,6,20,.65) 70%,rgba(160,162,176,.6) 70%)}
+.modal.leger.mars{background:linear-gradient(rgba(50,12,8,.62) 70%,rgba(190,90,55,.55) 70%)}
+.boite.diapos{background:transparent;border:0;padding:0;box-shadow:none;width:min(720px,100%);text-align:center}
+.jai{color:#ffdca0;font-size:clamp(1.5rem,4vw,2.3rem);letter-spacing:.05em;margin:0 0 .6rem;text-shadow:0 3px 0 #6b4a1e,0 0 18px #000}
+.carteD{position:relative;background:#f7efde;color:#2b2a40;border:3px dotted #7a6a50;border-radius:16px;padding:.7rem .8rem 1rem;text-align:left}
+.carteD h3{font-size:1rem;margin:0 0 .55rem;text-align:center;border-bottom:2px dotted #b9a98a;padding-bottom:.35rem}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.vig{position:relative;height:235px;border:3px solid #222;border-radius:6px;overflow:hidden}
+.vig.large{height:200px}
+.vig.lune{background:radial-gradient(circle at 20% 15%,#fff 0 1px,transparent 2px),radial-gradient(circle at 72% 28%,#fff 0 1px,transparent 2px),radial-gradient(circle at 45% 8%,#fff 0 1px,transparent 2px),linear-gradient(#06091a 0 68%,#a4a7b3 68%)}
+.vig.mars{background:linear-gradient(#f0b07c 0 64%,#b8532f 64%)}
+.vig.lointain{background:radial-gradient(circle at 20% 20%,#fff 0 1px,transparent 2px),radial-gradient(circle at 75% 35%,#fff 0 1px,transparent 2px),radial-gradient(circle at 50% 70%,#fff 0 1px,transparent 2px),linear-gradient(#02030c,#0d1346)}
+.vig .bul{position:absolute;top:6px;left:6px;right:6px;z-index:2;background:#fff;color:#14204a;border:2px solid #14204a;border-radius:14px;padding:.3rem .5rem;font-size:.72rem;line-height:1.25;font-weight:700}
+.vig .bul::after{content:"";position:absolute;left:22px;bottom:-11px;border:6px solid transparent;border-top:6px solid #14204a}
+.vig .arts{position:absolute;left:0;right:0;bottom:5%;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:0 4px}
+.vig .arts>span{flex:none;font-size:0}
+.vig .ciel{position:absolute;top:10px;left:14px;width:46px;font-size:0}
+.carteD .q{font-size:1.1rem;font-weight:700;margin:.6rem 0}.qm2{color:#4a5ad8;font-size:1.8rem;margin-right:.3rem}
+.carteD .rep{margin:.6rem 5% .4rem}
+.carteD .retour{color:#2b2a40}.carteD .retour.ok{color:#1f7a2e}
+.penseur{position:absolute;right:8px;bottom:8px;width:52px;font-size:0}
+.mot{font-size:1.15rem;font-weight:700;margin:.7rem 70px .2rem .2rem}
+.rub{position:absolute;right:12px;bottom:10px;width:54px;font-size:0}
+.nav{margin-top:.8rem;display:flex;gap:.6rem;justify-content:center}
+.pts{margin-top:.5rem;color:#ffdca0;letter-spacing:.2em}
+.x{position:absolute;right:0;top:-6px;background:rgba(0,0,0,.45);color:#fff;border-radius:50%;width:34px;height:34px;padding:0;z-index:3}
+.boite.larg2{width:min(780px,100%);background:#101a4a}
+.tableau{text-align:center}.tableau h2{margin:0}
+.felic{font-weight:700;letter-spacing:.02em;margin:.2rem 0 1.4rem;font-size:.95rem}
+.cadre{position:relative;background:#f7efde;border:5px solid #e6bf55;border-radius:14px;box-shadow:0 0 0 6px #1b2a66,0 0 0 8px #e6bf55;padding:1.5rem .7rem .7rem;margin:0 8px}
+.ruban{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:#f2cf72;color:#4a3410;border:2px solid #b8902e;border-radius:10px;padding:.2rem 1rem;font-weight:700;font-size:.78rem;white-space:nowrap}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.carte3{position:relative;display:flex;gap:.3rem;align-items:center;background:#fbf5e6;border:2px solid #d8c9a6;border-radius:12px;padding:.4rem;color:#2b2a40;text-align:center}
+.carte3 .med{width:108px;flex:none;font-size:0}.carte3 .cd{flex:1}.carte3 h4{margin:0;font-size:.82rem}
+.carte3 .cart{display:block;width:86px;margin:.15rem auto;font-size:0}.carte3 p{margin:0;font-size:.6rem;font-weight:700}
+.carte3 .ok1{position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:6px;background:#3fb950;color:#fff;font-style:normal;display:grid;place-items:center;font-weight:700}
+.carte3 .burst{position:absolute;top:-8px;right:-6px;width:34px;height:34px;background:#f2cf3a;color:#2e7a2a;font-style:normal;font-weight:700;display:grid;place-items:center;clip-path:polygon(50% 0,61% 20%,82% 12%,80% 35%,100% 40%,85% 58%,98% 78%,75% 80%,70% 100%,50% 88%,30% 100%,25% 80%,2% 78%,15% 58%,0 40%,20% 35%,18% 12%,39% 20%)}
+.carte3.lock{filter:grayscale(1);opacity:.7}
+.depliant{display:block;margin:1rem auto .6rem;background:rgba(10,30,90,.75);color:#fff;border:2px solid #9fd0ff;box-shadow:0 0 14px #5ab0ff;font-size:.85rem}
+@media(max-width:700px){.g2,.deux{grid-template-columns:1fr}}
+.vig{height:260px}.vig.large{height:210px}
+
+/* 2.5D et couleurs des cartes */
+.d25{transform:perspective(420px) rotateX(8deg) rotateY(-14deg);transform-origin:50% 100%;transition:transform .35s ease}
+.mi:hover .d25,.carte3:hover .d25,.vig:hover .d25{transform:perspective(420px) rotateX(4deg) rotateY(14deg)}
+.carte3.lune{background:#e9f6ea;border-color:#6fbf78}.carte3.mars{background:#fdf4d2;border-color:#e6c445}.carte3.lointain{background:#e8f0fc;border-color:#86a9e6}
+.carte3.lune .ok1{background:#2e9d4f}.carte3.mars .ok1{background:#c99a10}.carte3.lointain .ok1{background:#3a6db8}
+
+.d25{transform:perspective(500px) rotateX(6deg) rotateY(-10deg)}
+.mi:hover .d25,.carte3:hover .d25,.vig:hover .d25{transform:perspective(500px) rotateX(3deg) rotateY(12deg)}
+
+/* images d'artefacts souriants */
+.art-img{display:block;width:100%;height:auto;user-select:none}
+/* IVORA : disparition en douceur */
+.guide{transition:opacity 2.5s ease,transform 2.5s ease}
+.guide.efface{opacity:0;transform:translateY(14px)}
+
+.btn-menthe{background:var(--menthe)}
